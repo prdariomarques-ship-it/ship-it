@@ -30,4 +30,4 @@ class TaskRepository(SQLAlchemyRepository[Task]):
             .group_by(Task.contact_id)
         )
         rows = (await self.session.execute(statement)).all()
-        return {contact_id: count for contact_id, count in rows}
+        return {contact_id: count for contact_id, count in rows if contact_id is not None}
